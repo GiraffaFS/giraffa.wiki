@@ -1,0 +1,140 @@
+# Contents
+
+
+# How to setup Giraffa build environment
+
+  1. Download and install Maven 3.2.3 or later:
+```
+wget http://apache.mesi.com.ar/maven/maven-3/3.2.3/binaries/apache-maven-3.2.3-bin.tar.gz
+tar -zxvf apache-maven-3.2.3-bin.tar.gz
+sudo mv apache-maven-3.2.3 /usr/local
+sudo mv apache-maven-3.2.3 /usr/local
+sudo ln -s /usr/local/apache-maven-3.2.3/ /usr/local/maven
+```
+  1. Configure ∼/.bashrc, make sure that you have the following section in this file:
+```
+M2_HOME=/usr/local/maven
+export M2=$M2_HOME/bin
+export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512m"
+export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+```
+  1. Check that Maven is correctly setup
+```
+mvn -version
+Apache Maven 3.2.3 (33f8c3e1027c3ddde99d3cdebad2656a31e8fdf4; 2014-08-11T13:58:10-07:00)
+```
+  1. For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
+  1. Using Git, clone our repository: `git clone https://code.google.com/a/apache-extras.org/p/giraffa/`
+  1. Check out trunk: `git checkout trunk`
+
+# Giraffa build options
+
+Giraffa is using using Maven as a build tool. Main pom.xml file is located in the giraffa directory. Here's a list of different options:
+
+  * Build Giraffa and run all the tests:<br><br><code>mvn clean install</code> <br><br> <b>Note</b>: by default all test output is redirected to files under target/surefire-reports. If you want tests to output to console, then edit pom.xml file and set redirectTestOutputToFile=false, or set it during your maven command execution.<br><br> <b>Output</b>: The installation will generate the folder giraffa-standalone/target/giraffa-standalone/giraffa. Copy this folder to anywhere in your system and follow the Giraffa Setup instructions below to configure and run the client.<br><br>
+<ul><li>Build Giraffa without tests<br><br> <code>mvn clean install -DskipTests</code><br><br>
+</li><li>Build Giraffa Project site:<br><br> <code>mvn clean site</code> <br><br> When build is complete, you can access site at <code>${basedir}/target/site/index.html</code><br><br>
+</li><li>Build Giraffa Site with Clover report:<br> <code>mvn -Pclover site</code><br><br>When build is complete, you can access site at <i><code>${basedir}/target/site/index.html</code></i>.<br> <b>Note:</b> You will need to place your <i><code>clover.license</code></i> file in <i><code>${user.home}/.m2/clover.license</code></i><br><b>WARNING!</b> Clover plugin instruments source files and and it should not be used for production!<br><br></li></ul>
+
+<h1>Giraffa Setup</h1>
+
+Requirements (see: <a href='Introduction.md'>Introduction</a>)<br>
+<ul><li>Java 6 (Java 7 and 8 unsupported)<br>
+</li><li>Hadoop 2.0.5-alpha<br>
+</li><li>HBase 0.95.2-hadoop2</li></ul>
+
+Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
+<br>
+<ol><li>Edit conf/giraffa-env.sh:<br>
+<ul><li>$HADOOP_HOME should point to your Hadoop installation<br>
+</li><li>$HBASE_HOME should point to your HBase installation<br>
+</li></ul></li><li>Copy lib/giraffa<code>*</code>.jar into $HBASE_HOME/lib on every RegionServer node.<br>
+</li><li>Format Giraffa:<br>
+<blockquote><code>bin/giraffa format</code>
+</blockquote></li><li>Run Giraffa Client:<br>
+<blockquote><code>bin/giraffa fs -[op]</code>
+</blockquote></li></ol><blockquote>This command is run identical to the hadoop fs -<a href='op.md'>op</a> command used to access HDFS data.</blockquote>
+
+<h1>YARN Setup</h1>
+YARN is configured and run the usual way with the exception that configuration files are placed in the Giraffa configuration directory and wrappers are used to launch the daemons and client: <code>yarn-giraffa-daemon.sh</code> launches <code>yarn-daemon.sh</code> and <code>yarn-giraffa</code> launches <code>yarn</code>.<br>
+<ol><li>Place YARN configurations in the Giraffa configuration directory:<br>
+<pre><code>yarn-env.sh<br>
+yarn-site.xml<br>
+mapred-env.sh<br>
+mapred-site.xml<br>
+capacity-scheduler.xml<br>
+configuration.xsl<br>
+container-executer.cfg<br>
+</code></pre>
+</li><li>Use bin/yarn-giraffa-daemon.sh to start the YARN daemons:<br>
+<blockquote><code>yarn-giraffa-daemon.sh start resourcemanager</code>
+</blockquote><blockquote><code>yarn-giraffa-daemon.sh start nodemanager</code>
+</blockquote></li><li>Use bin/yarn-giraffa to run the YARN client:<br>
+<blockquote><code>yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.0.5-alpha.jar teragen 10000000 input</code>
+</blockquote></li><li>Additional Notes:<br>
+<ul><li>In conf/mapred-site.xml, mapreduce.terasort.simplepartitioner is set to true. This is a configuration specific to the examples jar that ensures the distributed cache is not used. You should make sure that your jobs do not use the distributed cache as it requires currently unsupported features from Giraffa.<br>
+</li><li>In conf/yarn-site.xml, yarn.application.classpath is set to the default value, with the addition of $GIRAFFA_CLASSPATH. This ensures that Yarn jobs run with a class path that includes Giraffa. Do not remove $GIRAFFA_CLASSPATH from here.</li></ul></li></ol>
+
+<h1>HDFS Setup</h1>
+<ol><li>Navigate to your HDFS installation directory. Below, replace NAMENODE_HOST with the hostname of the NameNode and replace DATANODEX_HOST with the hostname of DataNode X.<br>
+</li><li>On all nodes, modify etc/hadoop/core-site.xml:<br>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
+&lt;configuration&gt;<br>
+  &lt;property&gt;<br>
+    &lt;name&gt;fs.defaultFS&lt;/name&gt;<br>
+    &lt;value&gt;hdfs://NAMENODE_HOST:9000&lt;/value&gt;<br>
+  &lt;/property&gt;<br>
+&lt;/configuration&gt;<br>
+</code></pre>
+</li><li>On NameNode, modify etc/hadoop/slaves:<br>
+<pre><code>DATANODE1_HOST<br>
+DATANODE2_HOST<br>
+DATANODE3_HOST<br>
+...<br>
+</code></pre>
+</li><li>On NameNode, format NameNode:<br>
+<blockquote><code>bin/hdfs namenode -format</code>
+</blockquote></li><li>On NameNode, start HDFS services:<br>
+<blockquote><code>sbin/start-dfs.sh</code></blockquote></li></ol>
+
+<h1>HBase Setup</h1>
+<ol><li>Navigate to your HBase installation directory. Below, replace NAMENODE_HOST with the hostname of the NameNode, MASTER_HOST with the hostname of HBase Master, and REGIONSERVERX_HOST with the hostname of RegionServer X.<br>
+</li><li>On all nodes, modify conf/hbase-site.xml:<br>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
+&lt;configuration&gt;<br>
+  &lt;property&gt;<br>
+    &lt;name&gt;hbase.rootdir&lt;/name&gt;<br>
+    &lt;value&gt;hdfs://NAMENODE_HOST:9000&lt;/value&gt;<br>
+  &lt;/property&gt;<br>
+  &lt;property&gt;<br>
+    &lt;name&gt;hbase.cluster.distributed&lt;/name&gt;<br>
+    &lt;value&gt;true&lt;/value&gt; (set to 'false' to run in pseudo-distributed mode, i.e. with only one host)<br>
+  &lt;/property&gt;<br>
+  &lt;property&gt;<br>
+    &lt;name&gt;hbase.zookeeper.quorum&lt;/name&gt;<br>
+    &lt;value&gt;NAMENODE_HOST&lt;/value&gt;<br>
+  &lt;/property&gt;<br>
+&lt;/configuration&gt;<br>
+</code></pre>
+</li><li>On all nodes, create conf/core-site.xml:<br>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
+&lt;configuration&gt;<br>
+&lt;/configuration&gt;<br>
+</code></pre>
+</li><li>On all nodes, create conf/hdfs-site.xml:<br>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
+&lt;configuration&gt;<br>
+&lt;/configuration&gt;<br>
+</code></pre>
+</li><li>On Master, modify conf/regionservers:<br>
+<pre><code>REGIONSERVER1_HOST<br>
+REGIONSERVER2_HOST<br>
+REGIONSERVER3_HOST<br>
+...<br>
+</code></pre>
+</li><li>On Master, start HBase services:<br>
+<blockquote><code>bin/start-hbase.sh</code></blockquote></li></ol>
+
+<h1>Misc. Notes</h1>
+
+<ul><li>Running the command <code>bin/start-giraffa.sh</code> will create a 1 node Giraffa cluster. It starts up NameNode, DataNode, and then HBase, which starts a RegionServer, Master, and ZooKeeper. Run <code>bin/giraffa namenode -format</code> first to format the NameNode.
