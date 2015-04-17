@@ -4,7 +4,9 @@ First of all, please star and +1 (on Google+) this project on the homepage, and 
 
 If you find an issue that you would like to work on, or if you created your own, then please clone our repository using git. You can find out the commands and such needed to make a clone [here](http://code.google.com/a/apache-extras.org/p/giraffa/wiki/HowTo).
 
-As always, please be careful with commits. It is advised that you use `git diff --no-prefix` to create a patch first and then upload it to the issue you were working on for code review and further committing.
+As always, please be careful with commits. It is advised that you use
+`git diff --no-prefix`
+to create a patch first and then upload it to the issue you were working on for code review and further committing.
 
 Please keep in touch via emails.
 
