@@ -1,6 +1,3 @@
-# Contents
-
-
 # How to setup Giraffa build environment
 
   1. Download and install Maven 3.2.3 or later:
