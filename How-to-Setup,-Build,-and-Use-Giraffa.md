@@ -8,21 +8,21 @@ sudo mv apache-maven-3.2.3 /usr/local
 sudo mv apache-maven-3.2.3 /usr/local
 sudo ln -s /usr/local/apache-maven-3.2.3/ /usr/local/maven
 ```
-  1. Configure ∼/.bashrc, make sure that you have the following section in this file:
+  2. Configure ∼/.bashrc, make sure that you have the following section in this file:
 ```
 M2_HOME=/usr/local/maven
 export M2=$M2_HOME/bin
 export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512m"
 export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
 ```
-  1. Check that Maven is correctly setup
+  3. Check that Maven is correctly setup
 ```
 mvn -version
 Apache Maven 3.2.3 (33f8c3e1027c3ddde99d3cdebad2656a31e8fdf4; 2014-08-11T13:58:10-07:00)
 ```
-  1. For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
-  1. Using Git, clone our repository:<br/>`git clone https://github.com/GiraffaFS/giraffa.git`
-  1. Check out trunk:<br/>`git checkout trunk`
+  4. For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
+  5. Using Git, clone our repository:<br/>`git clone https://github.com/GiraffaFS/giraffa.git`
+  6. Check out trunk:<br/>`git checkout trunk`
 
 # Giraffa build options
 
