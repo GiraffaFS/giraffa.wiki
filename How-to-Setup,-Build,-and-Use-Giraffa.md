@@ -21,7 +21,7 @@ mvn -version
 Apache Maven 3.2.3 (33f8c3e1027c3ddde99d3cdebad2656a31e8fdf4; 2014-08-11T13:58:10-07:00)
 ```
   1. For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
-  1. Using Git, clone our repository: `git clone https://code.google.com/a/apache-extras.org/p/giraffa/`
+  1. Using Git, clone our repository: `git clone https://github.com/GiraffaFS/giraffa.git`
   1. Check out trunk: `git checkout trunk`
 
 # Giraffa build options
