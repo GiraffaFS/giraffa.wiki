@@ -1,14 +1,33 @@
 # How to Contribute
 
-First of all, please star and +1 (on Google+) this project on the homepage, and then check the current set of issues we are working on [here](http://code.google.com/a/apache-extras.org/p/giraffa/issues/list).
+First of all, please star this project on the homepage, and then check the current [set of issues we are working on](https://github.com/giraffafs/giraffa/issues).
 
-If you find an issue that you would like to work on, or if you created your own, then please clone our repository using git. You can find out the commands and such needed to make a clone [here](http://code.google.com/a/apache-extras.org/p/giraffa/wiki/HowTo).
+If you find an issue that you would like to work on, or if you created your own, then please clone our repository using git. You can find out the commands and such needed to make a clone [here](https://github.com/GiraffaFS/giraffa/wiki/How-to-Setup,-Build,-and-Use-Giraffa).
 
 As always, please be careful with commits. It is advised that you use
 `git diff --no-prefix`
 to create a patch first and then upload it to the issue you were working on for code review and further committing.
 
 Please keep in touch via emails.
+
+# Sharing Code Changes
+
+GitHub issues does not support attaching patches. Share your code changes via use pull requests. The general workflow is as follows.
+
+1. Create a branch in your local git repo for the issue you are working on.<br/>`git checkout -b Issue-123`<br/> and work on it on your changes.
+1. When done push your branch `Issue-123` to the remote repo. If you are not a committer push the branch to a cloned repo.
+1. Submit a pull request:
+    <br/>Go to ["Pull requests"](https://github.com/GiraffaFS/giraffa/pulls) and click on
+        ["New pull request"](https://github.com/GiraffaFS/giraffa/compare)
+    <br/>Choose the branch you have been working on on the right and "Create pull request".
+    <br/>In the comment field enter "Link to #123". This will link your pull request issue-123.
+1. When reviewing the pull request post your comments on the underlying issue rather than at the pull request itself.
+1. If more changes needed update your branch `Issue-123` and push changes to the remote repo again.
+1. When ready to commit, **DO NOT use automated merge button**. This will create duplicate commits.
+    <br/>Instead use `git merge --no-commit Issue-103`.
+    <br/>If there were multiple commits on the branch make sure to `squash` them into one.
+      Then pull trunk to the remote.
+    <br/>Make sure to format the commit message correctly: `Issue ###: <Message>. (<Author>)`
 
 # How to Commit
 
