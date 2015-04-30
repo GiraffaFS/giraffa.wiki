@@ -20,12 +20,12 @@ GitHub issues does not support attaching patches. Share your code changes via us
     <br/>Go to ["Pull requests"](https://github.com/GiraffaFS/giraffa/pulls) and click on
         ["New pull request"](https://github.com/GiraffaFS/giraffa/compare)
     <br/>Choose the branch you have been working on on the right and "Create pull request".
-    <br/>In the comment field enter "Link to #123". This will link your pull request issue-123.
+    <br/>In the comment field enter "Link to #123". This will link your pull request to issue-123. Check that it did.
 1. When reviewing the pull request post your comments on the underlying issue rather than at the pull request itself.
 1. If more changes needed update your branch `Issue-123` and push changes to the remote repo again.
 1. When ready to commit, **DO NOT use automated merge button**.
     This will create duplicate commits.
-    <br/>Instead use `git merge --no-commit Issue-103`
+    <br/>Instead use `git merge --no-commit Issue-123`
     <br/>If there were multiple commits on the branch make sure to `squash` them into one.
       Then pull trunk to the remote.
     <br/>Make sure to format the commit message correctly:
