@@ -28,6 +28,7 @@ GitHub issues does not support attaching patches. Share your code changes via us
     <br/>If there were multiple commits on the branch make sure to `squash` them into one.
       Then pull trunk to the remote.
     <br/>Make sure to format the commit message correctly: `Issue ###: <Message>. (<Author>)`
+1. You should clean up (remove) the remote branch `Issue-123` after committing.
 
 # How to Commit
 
