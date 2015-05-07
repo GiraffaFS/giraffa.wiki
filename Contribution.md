@@ -27,6 +27,7 @@ GitHub issues does not support attaching patches. Share your code changes via us
     This will create duplicate commits.
     <br/>Instead use `git merge --no-commit Issue-123`
     <br/>If there were multiple commits on the branch make sure to `squash` them into one.
+    <br/>Add an entry in CHANGES.txt, at the end of the appropriate section.
     <br/>Make sure to format the final commit message correctly:
     <br/>`Issue ###: <Message>. (<Author>)`
     <br/>Then push trunk to the remote.
