@@ -25,7 +25,7 @@ GitHub issues does not support attaching patches. Share your code changes via us
 1. If more changes needed update your branch `Issue-123` and push changes to the remote repo again.
 1. When ready to commit, **DO NOT use automated merge button**.
     This will create duplicate commits.
-    <br/>Instead use `git merge --no-commit Issue-123`
+    <br/>Instead use: `git merge --no-commit --squash Issue-123`
     <br/>If there were multiple commits on the branch make sure to `squash` them into one.
     <br/>Add an entry in CHANGES.txt, at the end of the appropriate section.
     <br/>Make sure to format the final commit message correctly:
