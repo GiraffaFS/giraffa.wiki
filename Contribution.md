@@ -29,20 +29,36 @@ GitHub issues does not support attaching patches. Share your code changes via us
     <br/>If there were multiple commits on the branch make sure to `squash` them into one.
     <br/>Add an entry in CHANGES.txt, at the end of the appropriate section.
     <br/>Make sure to format the final commit message correctly:
-    <br/>`Issue ###: <Message>. (<Author>)`
+    <br/>`Issue ###: <Description>. (<Authors>)`
 1. Then push trunk to the remote.
 1. You should clean up (remove) the remote branch `Issue-123` after committing.
 
 # How to Commit
 
-When you commit a patch, please:
+### To commit a patch:
   1. Make sure you only submit a commit if your patch has been reviewed and +1'd.
   1. Add an entry in CHANGES.txt, at the end of the appropriate section. This should include the Issue ID, the name of the issue, and the name of the contributor.
-  1. Include the Issue ID and the issue name in the commit message, along with a short description of the change and the name of the contributor. Be sure to get the Issue ID right.
+  1. Include the Issue ID and the issue name in the commit message, along with a short description of the change and the name of the contributor(s). Be sure to set up the pre-commit hook, see below.
   1. Resolve the issue as Fixed, thanking the contributor.
   1. Look over your commit and make sure only the files updated are being committed. Do not commit empty files.
 
-Git commands to commit changes (comitters only):
+### Configuring pre-commit hook
+We encourage contributors to set up the following pre-commit hook. GitHub does not support hooks on the server side. The hook will ensure uniform commit messages from everybody.
+In your clone of giraffa repository create file `.git/hooks/commit-msg` and add the following contents into it:
+```
+#!/bin/sh
+
+msg=$(<$1)
+pattern="^Issue\ [0-9]+\:\ .+\.\ \(.+\)"
+if [[ ! "$msg" =~ $pattern ]]
+then
+  echo "The commit message format should be 'Issue <NUMBER>: <DESCRIPTION>. (<AUTHORS>)'
+Example: 'Issue 50: Move row key cache into RowKeyFactory. (Plamen, shv)'"
+  exit 1
+fi
+```
+
+### Git commands to commit changes (comitters only):
   1. Make sure you are in the working directory.
   1. In Git, make a local commit first, and look it over using the command: `git commit -a`. If any proposed changes look odd or not what you intended, leave your commit header empty to abort the commit and try again when you've fixed your issues.
   1. If the commit goes through, you can push to the repository here by doing the command: `git push origin trunk`. It will ask for your password. After, it will push your changes from your local Git repository to here and you will be done!
