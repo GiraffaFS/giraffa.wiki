@@ -38,7 +38,7 @@ GitHub issues does not support attaching patches. Share your code changes via us
 ### To commit a patch:
   1. Make sure you only submit a commit if your patch has been reviewed and +1'd.
   1. Add an entry in CHANGES.txt, at the end of the appropriate section. This should include the Issue ID, the name of the issue, and the name of the contributor.
-  1. Include the Issue ID and the issue name in the commit message, along with a short description of the change and the name of the contributor(s). Be sure to set up the pre-commit hook, see below.
+  1. Include the Issue ID and the issue name in the commit message, along with a short description of the change and the name of the contributor(s). Be sure to set up the [[pre-commit hook|Contribution#configuring-pre-commit-hook]].
   1. Resolve the issue as Fixed, thanking the contributor.
   1. Look over your commit and make sure only the files updated are being committed. Do not commit empty files.
 
