@@ -31,7 +31,8 @@ GitHub issues does not support attaching patches. Share your code changes via us
     <br/>Make sure to format the final commit message correctly:
     <br/>`Issue ###: <Description>. (<Authors>)`
 1. Then push trunk to the remote.
-1. You should clean up (remove) the remote branch `Issue-123` after committing.
+1. You should clean up (remove) the remote branch `Issue-123` after committing:
+    <br/>`git push origin :Issue-123`
 
 # How to Commit
 
