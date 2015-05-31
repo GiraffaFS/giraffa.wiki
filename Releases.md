@@ -3,7 +3,7 @@ https://giraffa.ci.cloudbees.com/job/Giraffa-RELEASE/
 
 # Latest Stable
 
-Giraffa 0.2.0 (released May 30, 2015). Tag "release\_0.2.0" in Git.
+Giraffa 0.2.0 ([released May 30, 2015](https://github.com/GiraffaFS/giraffa/wiki/Giraffa-0.2.0-Release-Notes)). Tag "release\_0.2.0" in Git.
 
 # Other Release Branches
 
