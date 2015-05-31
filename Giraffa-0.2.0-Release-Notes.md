@@ -1,5 +1,3 @@
-# Giraffa 0.2.0 Release Notes
-
 Giraffa Release 0.2.0 features
  * Upgrade to Hadoop 2.5 and HBase 1.0.
  * Implementation of leases to support exclusive write access to Giraffa files.
