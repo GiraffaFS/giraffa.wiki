@@ -14,25 +14,25 @@ Please keep in touch via emails.
 
 GitHub issues does not support attaching patches. Share your code changes via use pull requests. The general workflow is as follows.
 
-1. Create a branch in your local git repo for the issue you are working on.<br/>`git checkout -b Issue-123`<br/> and work on it on your changes.
-1. When done push your branch `Issue-123` to the remote repo. If you are not a committer push the branch to a cloned repo.
+1. Create a branch in your local git repo for the issue you are working on.<br/>`git checkout -b issue-123`<br/> and work on it on your changes.
+1. When done push your branch `issue-123` to the remote repo. If you are not a committer push the branch to a cloned repo.
 1. Submit a pull request:
     <br/>Go to ["Pull requests"](https://github.com/GiraffaFS/giraffa/pulls) and click on
         ["New pull request"](https://github.com/GiraffaFS/giraffa/compare)
     <br/>Choose the branch you have been working on on the right and "Create pull request".
-    <br/>In the comment field enter "Link to #123". This will link your pull request to issue-123. Check that it did.
+    <br/>In the comment field enter "Link to #123". This will link your pull request to Issue 123. Check that it did.
 1. When reviewing the pull request post your comments on the underlying issue rather than at the pull request itself.
-1. If more changes needed update your branch `Issue-123` and push changes to the remote repo again.
+1. If more changes needed update your branch `issue-123` and push changes to the remote repo again.
 1. When ready to commit, **DO NOT use automated merge button**.
     This will create duplicate commits.
-    <br/>Instead use: `git merge --no-commit --squash Issue-123`
+    <br/>Instead use: `git merge --no-commit --squash issue-123`
     <br/>If there were multiple commits on the branch make sure to `squash` them into one.
     <br/>Add an entry in CHANGES.txt, at the end of the appropriate section.
     <br/>Make sure to format the final commit message correctly:
     <br/>`Issue ###: <Description>. (<Authors>)`
 1. Then push trunk to the remote.
-1. You should clean up (remove) the remote branch `Issue-123` after committing:
-    <br/>`git push origin :Issue-123`
+1. You should clean up (remove) the remote branch `issue-123` after committing:
+    <br/>`git push origin :issue-123`
 
 # How to Commit
 
