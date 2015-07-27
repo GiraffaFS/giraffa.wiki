@@ -23,6 +23,10 @@ Giraffa currently runs using hbase-0.95.2-hadoop2 and hadoop-2.0.5-alpha. The li
   * HBase 0.95.2-hadoop2 can be downloaded from: http://archive.apache.org/dist/hbase/hbase-0.95.2/hbase-0.95.2-hadoop2-bin.tar.gz
   * Hadoop 2.0.5-alpha can be downloaded from: http://archive.apache.org/dist/hadoop/common/hadoop-2.0.5-alpha/hadoop-2.0.5-alpha.tar.gz
 
+Like Hadoop, Giraffa uses Google Protocol Buffers to generate some intermediate java file.<br>
+Please refer to [Protobuf Git](https://github.com/google/protobuf) for installation guidance.
+  * Currently Giraffa uses Google Protocol Buffers 2.5.0, which can be downloaded from: https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz
+
 It is recommended you run Giraffa on a Linux distribution. Windows with Cygwin, and Mac, are also working.
 
 # Optional Extras
