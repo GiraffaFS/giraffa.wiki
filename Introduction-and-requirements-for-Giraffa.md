@@ -20,8 +20,8 @@ Giraffa is using Maven 3.2.3 as a build system:
   * Please follow "Installation Instructions" on download page to setup Maven on your environment.
 
 Giraffa currently runs using hbase-1.0.1 and hadoop-2.5.0. The links below are Apache mirror links to places to download them.
-  * HBase 1.0.1 can be downloaded from: http://archive.apache.org/dist/hbase/hbase-1.0.1/hbase-1.0.1-bin.tar.gz
-  * Hadoop 2.5.0 can be downloaded from: http://archive.apache.org/dist/hadoop/common/hadoop-2.5.0/hadoop-2.5.0.tar.gz
+  * HBase 1.0.1 can be downloaded from:<br> http://archive.apache.org/dist/hbase/hbase-1.0.1/hbase-1.0.1-bin.tar.gz
+  * Hadoop 2.5.0 can be downloaded from:<br> http://archive.apache.org/dist/hadoop/common/hadoop-2.5.0/hadoop-2.5.0.tar.gz
 
 Like Hadoop, Giraffa uses Google Protocol Buffers to generate some intermediate java file.<br>
 Please refer to [Protobuf Git](https://github.com/google/protobuf) for installation guidance.
