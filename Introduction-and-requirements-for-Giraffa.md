@@ -19,13 +19,13 @@ Giraffa is using Maven 3.2.3 as a build system:
   * Maven can be downloaded from: http://maven.apache.org/download.cgi
   * Please follow "Installation Instructions" on download page to setup Maven on your environment.
 
-Giraffa currently runs using hbase-0.95.2-hadoop2 and hadoop-2.0.5-alpha. The links below are Apache mirror links to places to download them.
-  * HBase 0.95.2-hadoop2 can be downloaded from: http://archive.apache.org/dist/hbase/hbase-0.95.2/hbase-0.95.2-hadoop2-bin.tar.gz
-  * Hadoop 2.0.5-alpha can be downloaded from: http://archive.apache.org/dist/hadoop/common/hadoop-2.0.5-alpha/hadoop-2.0.5-alpha.tar.gz
+Giraffa currently runs using hbase-1.0.1 and hadoop-2.5.0. The links below are Apache mirror links to places to download them.
+  * HBase 1.0.1 can be downloaded from: http://archive.apache.org/dist/hbase/hbase-1.0.1/hbase-1.0.1-bin.tar.gz
+  * Hadoop 2.5.0 can be downloaded from: http://archive.apache.org/dist/hadoop/common/hadoop-2.5.0/hadoop-2.5.0.tar.gz
 
 Like Hadoop, Giraffa uses Google Protocol Buffers to generate some intermediate java file.<br>
 Please refer to [Protobuf Git](https://github.com/google/protobuf) for installation guidance.
-  * Currently Giraffa uses Google Protocol Buffers 2.5.0, which can be downloaded from: https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz
+  * Currently Giraffa uses Google Protocol Buffers 2.5.0, which can be downloaded from:<br> https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz
 
 It is recommended you run Giraffa on a Linux distribution. Windows with Cygwin, and Mac, are also working.
 
