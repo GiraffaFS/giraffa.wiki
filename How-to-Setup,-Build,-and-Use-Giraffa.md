@@ -54,9 +54,9 @@ Giraffa is using using Maven as a build tool. Main pom.xml file is located in th
 <h1>Giraffa Setup</h1>
 
 Requirements (see: [Introduction](../wiki/Introduction-and-requirements-for-Giraffa))<br>
-<ul><li>Java 6 (Java 7 and 8 unsupported)<br>
-</li><li>Hadoop 2.0.5-alpha<br>
-</li><li>HBase 0.95.2-hadoop2</li></ul>
+<ul><li>Java 7 (Java 8 has not been tested)<br>
+</li><li>Hadoop 2.5.0<br>
+</li><li>HBase 1.0.1</li></ul>
 
 Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
 <br>
@@ -85,7 +85,7 @@ container-executer.cfg<br>
 <blockquote><code>yarn-giraffa-daemon.sh start resourcemanager</code>
 </blockquote><blockquote><code>yarn-giraffa-daemon.sh start nodemanager</code>
 </blockquote></li><li>Use bin/yarn-giraffa to run the YARN client:<br>
-<blockquote><code>yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.0.5-alpha.jar teragen 10000000 input</code>
+<blockquote><code>yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.0.jar teragen 10000000 input</code>
 </blockquote></li><li>Additional Notes:<br>
 <ul><li>In conf/mapred-site.xml, mapreduce.terasort.simplepartitioner is set to true. This is a configuration specific to the examples jar that ensures the distributed cache is not used. You should make sure that your jobs do not use the distributed cache as it requires currently unsupported features from Giraffa.<br>
 </li><li>In conf/yarn-site.xml, yarn.application.classpath is set to the default value, with the addition of $GIRAFFA_CLASSPATH. This ensures that Yarn jobs run with a class path that includes Giraffa. Do not remove $GIRAFFA_CLASSPATH from here.</li></ul></li></ol>
