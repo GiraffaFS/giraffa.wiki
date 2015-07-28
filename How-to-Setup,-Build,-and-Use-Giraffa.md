@@ -55,7 +55,7 @@ Giraffa is using using Maven as a build tool. Main pom.xml file is located in th
 
 Requirements (see: [Introduction](../wiki/Introduction-and-requirements-for-Giraffa))<br>
 <ul><li>Java 7 (Java 8 has not been tested)<br>
-</li><li>Hadoop 2.5.0<br>
+</li><li>Hadoop 2.5.1<br>
 </li><li>HBase 1.0.1</li></ul>
 
 Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
@@ -80,20 +80,17 @@ Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you
 
 <h1>YARN Setup</h1>
 YARN is configured and run the usual way with the exception that configuration files are placed in the Giraffa configuration directory and wrappers are used to launch the daemons and client: <code>yarn-giraffa-daemon.sh</code> launches <code>yarn-daemon.sh</code> and <code>yarn-giraffa</code> launches <code>yarn</code>.<br>
-<ol><li>Place YARN configurations in the Giraffa configuration directory:<br>
-<pre><code>yarn-env.sh<br>
-yarn-site.xml<br>
-mapred-env.sh<br>
-mapred-site.xml<br>
-capacity-scheduler.xml<br>
-configuration.xsl<br>
-container-executer.cfg<br>
-</code></pre>
-</li><li>Use bin/yarn-giraffa-daemon.sh to start the YARN daemons:<br>
-<blockquote><code>yarn-giraffa-daemon.sh start resourcemanager</code>
-</blockquote><blockquote><code>yarn-giraffa-daemon.sh start nodemanager</code>
-</blockquote></li><li>Use bin/yarn-giraffa to run the YARN client:<br>
-<blockquote><code>yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.0.jar teragen 10000000 input</code>
+</li><li>Use bin/yarn-giraffa-daemon.sh to start the YARN daemons:
+
+1. Launch the ResourceManager: `bin/yarn-giraffa-daemon.sh start resourcemanager`
+2. Launch the NodeManager: `bin/yarn-giraffa-daemon.sh start nodemanager`. You should have the following processes running: NameNode, DataNode, HQuorumPeer, HMaster, HRegionServer, ResourceManager, NodeManager.
+
+<li>Use bin/yarn-giraffa to run the YARN client:
+
+1. Run TeraGen:<br> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar teragen 10000000 /teragen`<br>
+2. Run TeraSort:<br> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar terasort /teragen /terasort`<br>
+3. Run TeraValidate:<br> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar teravalidate /terasort /teravalidate`<br>
+
 </blockquote></li><li>Additional Notes:<br>
 <ul><li>In conf/mapred-site.xml, mapreduce.terasort.simplepartitioner is set to true. This is a configuration specific to the examples jar that ensures the distributed cache is not used. You should make sure that your jobs do not use the distributed cache as it requires currently unsupported features from Giraffa.<br>
 </li><li>In conf/yarn-site.xml, yarn.application.classpath is set to the default value, with the addition of $GIRAFFA_CLASSPATH. This ensures that Yarn jobs run with a class path that includes Giraffa. Do not remove $GIRAFFA_CLASSPATH from here.</li></ul></li></ol>
