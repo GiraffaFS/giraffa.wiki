@@ -59,15 +59,23 @@ Requirements (see: [Introduction](../wiki/Introduction-and-requirements-for-Gira
 </li><li>HBase 1.0.1</li></ul>
 
 Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
-<br>
-<ol><li>Edit conf/giraffa-env.sh:<br>
-<ul><li>$HADOOP_HOME should point to your Hadoop installation<br>
-</li><li>$HBASE_HOME should point to your HBase installation<br>
-</li></ul></li><li>Copy lib/giraffa<code>*</code>.jar into $HBASE_HOME/lib on every RegionServer node.<br>
-</li><li>Format Giraffa:<br>
-<blockquote><code>bin/giraffa format</code>
-</blockquote></li><li>Run Giraffa Client:<br>
-<blockquote><code>bin/giraffa fs -[op]</code>
+
+1. Configure Hadoop:<br>
+    * Set `fs.defaultFS` to hdfs://localhost:9000 [etc/hadoop/core-site.xml]
+    * Set `hadoop.tmp.dir` to a permanent location [etc/hadoop/core-site.xml]
+2. Configure HBase:
+    * Set `hbase.rootdir` to hdfs://localhost:9000/hbase [conf/hbase-site.xml]
+    * Set `hbase.tmp.dir` to a permanent location [conf/hbase-site.xml]
+    * Set `hbase.cluster.distributed` to true [conf/hbase-site.xml]
+    * Create core-site.xml and hdfs-site.xml with no properties set in conf/ (include the “configuration” start and end tags as in hbase-site.xml).
+    * Uncomment the `JAVA_HOME` line in conf/hbase-env.sh and set the variable to `` `/usr/libexec/java_home` ``. This must be done even if you already have a global environment for JAVA_HOME configured.
+    * Copy $GIRAFFA_HOME/lib/giraffa-*.jar to lib/.
+3. Configure Giraffa: Point HADOOP_HOME and HBASE_HOME to correct locations in conf/giraffa-env.sh.
+4. Format HDFS NameNode: `bin/giraffa namenode -format`
+5. Start Giraffa in pseudo-distributed mode: `bin/start-giraffa.sh`. You should have the following processes running: NameNode, DataNode, HQuorumPeer, HMaster, HRegionServer.
+6. Format Giraffa: `bin/giraffa format`.
+7. Run Giraffa client: `bin/giraffa fs -[op]`
+
 </blockquote></li></ol><blockquote>This command is run identical to the hadoop fs -<a href='op.md'>op</a> command used to access HDFS data.</blockquote>
 
 <h1>YARN Setup</h1>
