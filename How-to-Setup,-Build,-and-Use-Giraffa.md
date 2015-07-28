@@ -53,7 +53,7 @@ Giraffa is using using Maven as a build tool. Main pom.xml file is located in th
 
 <h1>Giraffa Setup</h1>
 
-Requirements (see: [Introduction](../Introduction-and-requirements-for-Giraffa))<br>
+Requirements (see: [Introduction](../wiki/Introduction-and-requirements-for-Giraffa))<br>
 <ul><li>Java 6 (Java 7 and 8 unsupported)<br>
 </li><li>Hadoop 2.0.5-alpha<br>
 </li><li>HBase 0.95.2-hadoop2</li></ul>
