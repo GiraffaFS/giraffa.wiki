@@ -1,6 +1,6 @@
 # How to setup Giraffa build environment
 
-  1. Download and install Maven 3.2.3 or later:
+#### 1. Download and install Maven 3.2.3 or later:
 ```
 wget http://apache.mesi.com.ar/maven/maven-3/3.2.3/binaries/apache-maven-3.2.3-bin.tar.gz
 tar -zxvf apache-maven-3.2.3-bin.tar.gz
@@ -8,21 +8,39 @@ sudo mv apache-maven-3.2.3 /usr/local
 sudo mv apache-maven-3.2.3 /usr/local
 sudo ln -s /usr/local/apache-maven-3.2.3/ /usr/local/maven
 ```
-  2. Configure ∼/.bashrc, make sure that you have the following section in this file:
+Configure ∼/.bashrc, make sure that you have the following section in this file:
 ```
 M2_HOME=/usr/local/maven
 export M2=$M2_HOME/bin
 export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512m"
 export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
 ```
-  3. Check that Maven is correctly setup
+Check that Maven is correctly setup
 ```
 mvn -version
 Apache Maven 3.2.3 (33f8c3e1027c3ddde99d3cdebad2656a31e8fdf4; 2014-08-11T13:58:10-07:00)
 ```
-  4. For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
-  5. Using Git, clone our repository:<br/>`git clone https://github.com/GiraffaFS/giraffa.git`
-  6. Check out trunk:<br/>`git checkout trunk`
+For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
+
+#### 2. Download and install Google Protocol Buffers 2.5.0
+Get the file from:<br>
+https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz<br>
+Refer installation guide from [Protobuf Git] (https://github.com/google/protobuf)<br>
+Check that Protobuf compiler is correctly setup
+```
+protoc --version
+libprotoc 2.5.0
+```
+
+#### 3 Get codes from Git repository
+Using Git, clone our repository:<br/>
+```
+git clone https://github.com/GiraffaFS/giraffa.git
+```
+Check out trunk:
+```
+git checkout trunk
+```
 
 # Giraffa build options
 
