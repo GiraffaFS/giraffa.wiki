@@ -26,6 +26,8 @@ For further instructions refer to "Installation Instructions" on http://maven.ap
 Get the file from:<br>
 https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz<br>
 Refer installation guide from [Protobuf Git] (https://github.com/google/protobuf)<br>
+Please note the default install location may not working to Mac users. In that case, users need follow 
+README's instruction to change install location.<br>
 Check that Protobuf compiler is correctly setup
 ```
 protoc --version
