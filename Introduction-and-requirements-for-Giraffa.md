@@ -3,7 +3,7 @@
 Giraffa is a distributed, highly scalable file system, which is aimed to be able to:
 
   * Support millions of concurrent clients
-  * Store hundreds of billions of objects
+  * Store trillions of objects
   * Maintain Exabyte total storage capacity
 
 Giraffa is utilizing features of HDFS and HBase in order to scale both the data storage and its metadata.
