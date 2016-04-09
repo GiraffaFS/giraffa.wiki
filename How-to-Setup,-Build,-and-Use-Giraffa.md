@@ -1,26 +1,33 @@
 # How to setup Giraffa build environment
 
-#### 1. Download and install Maven 3.2.3 or later:
+#### 1. (Optional) Download and install Gradle 2.5 or later:
 ```
-wget http://apache.mesi.com.ar/maven/maven-3/3.2.3/binaries/apache-maven-3.2.3-bin.tar.gz
-tar -zxvf apache-maven-3.2.3-bin.tar.gz
-sudo mv apache-maven-3.2.3 /usr/local
-sudo mv apache-maven-3.2.3 /usr/local
-sudo ln -s /usr/local/apache-maven-3.2.3/ /usr/local/maven
+wget https://services.gradle.org/distributions/gradle-2.5-all.zip
+tar -zxvf gradle-2.5-all.zip
+sudo mv gradle-2.5 /usr/local
+sudo ln -s /usr/local/gradle-2.5/ /usr/local/gradle
 ```
 Configure ∼/.bashrc, make sure that you have the following section in this file:
 ```
-M2_HOME=/usr/local/maven
-export M2=$M2_HOME/bin
-export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512m"
-export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+GRADLE_HOME=/usr/local/gradle
+export PATH=$JAVA_HOME/bin:$GRADLE_HOME/bin:$PATH
 ```
-Check that Maven is correctly setup
+Check that Gradle is correctly setup
 ```
-mvn -version
-Apache Maven 3.2.3 (33f8c3e1027c3ddde99d3cdebad2656a31e8fdf4; 2014-08-11T13:58:10-07:00)
+gradle -version
+> ------------------------------------------------------------
+> Gradle 2.5
+> ------------------------------------------------------------
+
+> Build time:   2015-07-08 07:38:37 UTC
+> Build number: none
+> Revision:     093765bccd3ee722ed5310583e5ed140688a8c2b
+
+> Groovy:       2.3.10
+> Ant:          Apache Ant(TM) version 1.9.3 compiled on December 23 2013
+> JVM:          1.7.0_09 (Oracle Corporation 23.5-b02)
+> OS:           Mac OS X 10.8.5 x86_64
 ```
-For further instructions refer to "Installation Instructions" on http://maven.apache.org/download.cgi
 
 #### 2. Download and install Google Protocol Buffers 2.5.0
 Get the file from:<br>
@@ -46,12 +53,11 @@ git checkout trunk
 
 # Giraffa build options
 
-Giraffa is using using Maven as a build tool. Main pom.xml file is located in the giraffa directory. Here's a list of different options:
+Giraffa is built using Gradle as a build tool. Main build.gradle file is located in the giraffa directory. Here's a list of different options:
 
-  * Build Giraffa and run all the tests:<br><br><code>mvn clean install</code> <br><br> <b>Note</b>: by default all test output is redirected to files under target/surefire-reports. If you want tests to output to console, then edit pom.xml file and set redirectTestOutputToFile=false, or set it during your maven command execution.<br><br> <b>Output</b>: The installation will generate the folder giraffa-standalone/target/giraffa-standalone/giraffa. Copy this folder to anywhere in your system and follow the Giraffa Setup instructions below to configure and run the client.<br><br>
-<ul><li>Build Giraffa without tests<br><br> <code>mvn clean install -DskipTests</code><br><br>
-</li><li>Build Giraffa Project site:<br><br> <code>mvn clean site</code> <br><br> When build is complete, you can access site at <code>${basedir}/target/site/index.html</code><br><br>
-</li><li>Build Giraffa Site with Clover report:<br> <code>mvn -Pclover site</code><br><br>When build is complete, you can access site at <i><code>${basedir}/target/site/index.html</code></i>.<br> <b>Note:</b> You will need to place your <i><code>clover.license</code></i> file in <i><code>${user.home}/.m2/clover.license</code></i><br><b>WARNING!</b> Clover plugin instruments source files and and it should not be used for production!<br><br></li></ul>
+  * Build Giraffa and run all the tests:<br><br><code>./gradlew clean build</code> <br><br> <b>Note</b>: by default all test output is redirected to files under build/test-reports. If you want tests to output to console, then edit build.gradle file and set redirectTestOutputToFile=false, or set it during your gradle command execution.<br><br> <b>Output</b>: The installation will generate the folder giraffa-standalone/build/giraffa-standalone/giraffa. Copy this folder to anywhere in your system and follow the Giraffa Setup instructions below to configure and run the client.<br><br>
+<ul><li>Build Giraffa without tests<br><br> <code>./gradlew clean build -x test</code><br><br>
+</li></ul>
 
 <h1>Giraffa Setup</h1>
 
