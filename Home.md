@@ -1,4 +1,4 @@
-Welcome to the giraffa wiki!
+Welcome to the Giraffa Wiki!
 
 * [Introduction and requirements for Giraffa](https://github.com/GiraffaFS/giraffa/wiki/Introduction-and-requirements-for-Giraffa)
 * [How to Contribute](https://github.com/GiraffaFS/giraffa/wiki/Contribution#how-to-contribute)
