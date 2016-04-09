@@ -57,6 +57,7 @@ Giraffa is built using Gradle as a build tool. Main build.gradle file is located
 
   * Build Giraffa and run all the tests:<br><br><code>./gradlew clean build</code> <br><br> <b>Note</b>: by default all test output is redirected to files under build/test-reports. If you want tests to output to console, then edit build.gradle file and set redirectTestOutputToFile=false, or set it during your gradle command execution.<br><br> <b>Output</b>: The installation will generate the folder giraffa-standalone/build/giraffa-standalone/giraffa. Copy this folder to anywhere in your system and follow the Giraffa Setup instructions below to configure and run the client.<br><br>
 <ul><li>Build Giraffa without tests<br><br> <code>./gradlew clean build -x test</code><br><br>
+</li><li>Build Giraffa with code coverage<br><br> <code>./gradlew clean build jacocoTestReport</code><br><br>
 </li></ul>
 
 <h1>Giraffa Setup</h1>
