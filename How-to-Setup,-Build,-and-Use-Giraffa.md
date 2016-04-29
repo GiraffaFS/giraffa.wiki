@@ -77,9 +77,11 @@ Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you
     * Set `hbase.rootdir` to hdfs://localhost:9000/hbase [conf/hbase-site.xml]
     * Set `hbase.tmp.dir` to a permanent location [conf/hbase-site.xml]
     * Set `hbase.cluster.distributed` to true [conf/hbase-site.xml]
+    * Set `hbase.coprocessor.master.classes` to `org.apache.giraffa.web.GiraffaWebObserver`
     * Create core-site.xml and hdfs-site.xml with no properties set in conf/ (include the “configuration” start and end tags as in hbase-site.xml).
     * Uncomment the `JAVA_HOME` line in conf/hbase-env.sh and set the variable to `` `/usr/libexec/java_home` ``. This must be done even if you already have a global environment for JAVA_HOME configured.
     * Copy $GIRAFFA_HOME/lib/giraffa-*.jar to lib/.
+    * Copy $GIRAFFA_HOME/lib/curator-*.jar to lib/.
 3. Configure Giraffa: Point HADOOP_HOME and HBASE_HOME to correct locations in conf/giraffa-env.sh.
 4. Format HDFS NameNode: `bin/giraffa namenode -format`
 5. Start Giraffa in pseudo-distributed mode: `bin/start-giraffa.sh`. You should have the following processes running: NameNode, DataNode, HQuorumPeer, HMaster, HRegionServer.
