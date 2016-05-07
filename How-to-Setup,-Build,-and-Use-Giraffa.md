@@ -68,7 +68,7 @@ Requirements (see: [Introduction](../wiki/Introduction-and-requirements-for-Gira
 </li><li>Hadoop 2.5.1<br>
 </li><li>HBase 1.0.1</li></ul>
 
-Giraffa is a client implementation that runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
+Giraffa runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
 
 1. Configure Hadoop:<br>
     * Set `fs.defaultFS` to hdfs://localhost:9000 [etc/hadoop/core-site.xml]
