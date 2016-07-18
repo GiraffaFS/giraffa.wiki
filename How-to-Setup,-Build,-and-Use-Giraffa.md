@@ -136,7 +136,7 @@ DATANODE3_HOST<br>
 &lt;configuration&gt;<br>
   &lt;property&gt;<br>
     &lt;name&gt;hbase.rootdir&lt;/name&gt;<br>
-    &lt;value&gt;hdfs://NAMENODE_HOST:9000&lt;/value&gt;<br>
+    &lt;value&gt;hdfs://NAMENODE_HOST:9000/hbase&lt;/value&gt;<br>
   &lt;/property&gt;<br>
   &lt;property&gt;<br>
     &lt;name&gt;hbase.cluster.distributed&lt;/name&gt;<br>
