@@ -3,7 +3,7 @@
 #### 1. (Optional) Download and install Gradle 2.5 or later:
 ```
 wget https://services.gradle.org/distributions/gradle-2.5-all.zip
-tar -zxvf gradle-2.5-all.zip
+unzip gradle-2.5-all.zip
 sudo mv gradle-2.5 /usr/local
 sudo ln -s /usr/local/gradle-2.5/ /usr/local/gradle
 ```
