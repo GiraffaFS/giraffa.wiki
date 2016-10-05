@@ -14,6 +14,7 @@ Please keep in touch via emails.
 
 GitHub issues does not support attaching patches. Share your code changes via use pull requests. The general workflow is as follows.
 
+1. Be sure to set up the [[pre-commit hook|Contribution#configuring-pre-commit-hook]].
 1. Create a branch in your local git repo for the issue you are working on.<br/>`git checkout -b issue-123`<br/> and work on it on your changes.
 1. When done push your branch `issue-123` to the remote repo. If you are not a committer push the branch to a cloned repo.
 1. Submit a pull request:
@@ -23,6 +24,7 @@ GitHub issues does not support attaching patches. Share your code changes via us
     <br/>In the comment field enter "Link to #123". This will link your pull request to Issue 123. Check that it did.
 1. When reviewing the pull request post your comments on the underlying issue rather than at the pull request itself.
 1. If more changes needed update your branch `issue-123` and push changes to the remote repo again.
+1. Make sure you commit to remote only if your pull request has been reviewed and +1'd.
 1. When ready to commit, **DO NOT use automated merge button**.
     This will create duplicate commits.
     <br/>Instead use: `git merge --no-commit --squash issue-123`
@@ -30,17 +32,10 @@ GitHub issues does not support attaching patches. Share your code changes via us
     <br/>Make sure to format the final commit message correctly:
     <br/>`Issue ###: <Description>. (<Authors>)`
 1. Then push trunk to the remote.
+1. Close the issue, thanking the contributor.
 1. You should clean up (remove) the remote branch `issue-123` after committing:
     <br/>`git push origin :issue-123`
 
-# How to Commit
-
-### To commit a patch:
-  1. Make sure you only submit a commit if your patch has been reviewed and +1'd.
-  1. Add an entry in CHANGES.txt, at the end of the appropriate section. This should include the Issue ID, the name of the issue, and the name of the contributor.
-  1. Include the Issue ID and the issue name in the commit message, along with a short description of the change and the name of the contributor(s). Be sure to set up the [[pre-commit hook|Contribution#configuring-pre-commit-hook]].
-  1. Resolve the issue as Fixed, thanking the contributor.
-  1. Look over your commit and make sure only the files updated are being committed. Do not commit empty files.
 
 ### Configuring pre-commit hook
 We encourage contributors to set up the following pre-commit hook. GitHub does not support hooks on the server side. The hook will ensure uniform commit messages from everybody.
