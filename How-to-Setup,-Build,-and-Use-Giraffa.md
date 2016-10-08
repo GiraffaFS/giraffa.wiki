@@ -80,9 +80,9 @@ Giraffa runs on top of HBase and HDFS. Thus, you should first set up your cluste
     * Set `hbase.cluster.distributed` to false [conf/hbase-site.xml]
     * Set `hbase.coprocessor.master.classes` to `org.apache.giraffa.web.GiraffaWebObserver` [conf/hbase-site.xml]
     * Create core-site.xml and hdfs-site.xml with no properties set in conf/ (include the “configuration” start and end tags as in hbase-site.xml).
-    * Uncomment the `JAVA_HOME` line in conf/hbase-env.sh and set the variable to `` `/usr/libexec/java_home` ``. This must be done even if you already have a global environment for JAVA_HOME configured.
-    * Copy $GIRAFFA_HOME/lib/giraffa-*.jar to lib/.
-    * Copy $GIRAFFA_HOME/lib/curator-*.jar to lib/.
+    * Uncomment the `JAVA_HOME` line in conf/hbase-env.sh and set the variable to your Java installation; typically `/usr/java/latest`. This must be done even if you already have a global environment for JAVA_HOME configured.
+    * Copy $GIRAFFA_HOME/conf/giraffa-default.xml to conf/ (giraffa-default.xml is only used by the WebUI which is hosted by HBase) [conf/giraffa-default.xml]
+    * Copy $GIRAFFA_HOME/conf/giraffa-site.xml to conf/ (giraffa-site.xml is only used by the WebUI which is hosted by HBase) [conf/giraffa-site.xml
 3. Configure Giraffa: Point HADOOP_HOME and HBASE_HOME to correct locations in conf/giraffa-env.sh.
 4. Format HDFS NameNode: `bin/giraffa namenode -format`
 5. Start Giraffa in pseudo-distributed mode: `bin/start-giraffa.sh`. You should have the following processes running: NameNode, DataNode, HQuorumPeer, HMaster, HRegionServer.
