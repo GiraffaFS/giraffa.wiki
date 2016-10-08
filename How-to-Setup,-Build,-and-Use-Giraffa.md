@@ -30,11 +30,11 @@ gradle -version
 ```
 
 #### 2. Download and install Google Protocol Buffers 2.5.0
-Get the file from:<br>
-https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz<br>
-Refer installation guide from [Protobuf Git] (https://github.com/google/protobuf)<br>
+Get the file from:<br/>
+https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz<br/>
+Refer installation guide from [Protobuf Git] (https://github.com/google/protobuf)<br/>
 Please note the default install location may not working to Mac users. In that case, users need follow 
-README's instruction to change install location.<br>
+README's instruction to change install location.<br/>
 Check that Protobuf compiler is correctly setup
 ```
 protoc --version
@@ -55,23 +55,26 @@ git checkout trunk
 
 Giraffa is built using Gradle as a build tool. Main build.gradle file is located in the giraffa directory. Here's a list of different options:
 
-  * Build Giraffa and run all the tests:<br><br><code>./gradlew clean build tar</code> <br><br> <b>Note</b>: by default all test output is redirected to files under build/test-reports. If you want tests to output to console, then edit build.gradle file and set redirectTestOutputToFile=false, or set it during your gradle command execution.<br><br> <b>Output</b>: The installation will generate the folder giraffa/giraffa-standalone/build/distributions. Inside this will be a tar.gz distribution of Giraffa as a standalone demo. Untar this file anywhere in your system and follow the Giraffa Setup instructions below to configure and run the client.<br><br>
-<ul><li>Build Giraffa without tests<br><br> <code>./gradlew clean build -x test</code><br><br>
-</li><li>Build Giraffa with code coverage<br><br> <code>./gradlew clean build jacocoTestReport</code><br><br>
-</li><li>Build Giraffa for standalone demo<br><br> <code>./gradlew clean assemble tar</code><br><br>
-</li><li>Run Giraffa WebUI demo (port 40010)<br><br> <code>./gradlew -PmainClass=org.apache.giraffa.web.GiraffaWebDemoRunner execute</code><br><br>
+  * Build Giraffa and run all the tests:<br/><br/><code>./gradlew clean build tar</code> <br/><br/> <b>Note</b>: by default all test output is redirected to files under build/test-reports. If you want tests to output to console, then edit build.gradle file and set redirectTestOutputToFile=false, or set it during your gradle command execution.<br/><br/> <b>Output</b>: The installation will generate the folder giraffa/giraffa-standalone/build/distributions. Inside this will be a tar.gz distribution of Giraffa as a standalone demo. Untar this file anywhere in your system and follow the Giraffa Setup instructions below to configure and run the client.<br/><br/>
+<ul><li>Build Giraffa without tests<br/><br/> <code>./gradlew clean build -x test</code><br/><br/>
+</li><li>Build Giraffa with code coverage<br/><br/> <code>./gradlew clean build jacocoTestReport</code><br/><br/>
+</li><li>Build Giraffa for standalone demo<br/><br/> <code>./gradlew clean assemble tar</code><br/><br/>
+</li><li>Run Giraffa WebUI demo (port 40010)<br/><br/> <code>./gradlew -PmainClass=org.apache.giraffa.web.GiraffaWebDemoRunner execute</code><br/><br/>
 </li></ul>
 
-<h1>Giraffa Setup</h1>
+<h1>Giraffa Setup (version 0.3.0)</h1>
 
-Requirements (see: [Introduction](../wiki/Introduction-and-requirements-for-Giraffa))<br>
-<ul><li>Java 7 (Java 8 has not been tested)<br>
-</li><li>Hadoop 2.5.1<br>
-</li><li>HBase 1.0.1</li></ul>
+Requirements (see: [Requirements](../wiki/Introduction-and-requirements-for-Giraffa#requirements))<br/>
+<ul><li>Java 7 or Java 8
+</li><li>Hadoop 2.5.1
+[Download here](http://archive.apache.org/dist/hadoop/common/hadoop-2.5.1/hadoop-2.5.1.tar.gz) 
+</li><li>HBase 1.0.1
+[Download](http://archive.apache.org/dist/hbase/hbase-1.0.1/hbase-1.0.1-bin.tar.gz) 
+</li></ul>
 
-Giraffa runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this. Ensure your HBase/HDFS cluster is up and running. Then, without stopping anything:<br>
+Giraffa runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this:<br/>
 
-1. Configure Hadoop:<br>
+1. Configure Hadoop:<br/>
     * Set `fs.defaultFS` to hdfs://localhost:9000 [etc/hadoop/core-site.xml]
     * Set `hadoop.tmp.dir` to a permanent location [etc/hadoop/core-site.xml]
 2. Configure HBase:
@@ -92,7 +95,7 @@ Giraffa runs on top of HBase and HDFS. Thus, you should first set up your cluste
 </blockquote></li></ol><blockquote>This command is run identical to the hadoop fs -<a href='op.md'>op</a> command used to access HDFS data.</blockquote>
 
 <h1>YARN Setup</h1>
-YARN is configured and run the usual way with the exception that configuration files are placed in the Giraffa configuration directory and wrappers are used to launch the daemons and client: <code>yarn-giraffa-daemon.sh</code> launches <code>yarn-daemon.sh</code> and <code>yarn-giraffa</code> launches <code>yarn</code>.<br>
+YARN is configured and run the usual way with the exception that configuration files are placed in the Giraffa configuration directory and wrappers are used to launch the daemons and client: <code>yarn-giraffa-daemon.sh</code> launches <code>yarn-daemon.sh</code> and <code>yarn-giraffa</code> launches <code>yarn</code>.<br/>
 </li><li>Use bin/yarn-giraffa-daemon.sh to start the YARN daemons:
 
 1. Launch the ResourceManager: `bin/yarn-giraffa-daemon.sh start resourcemanager`
@@ -100,72 +103,72 @@ YARN is configured and run the usual way with the exception that configuration f
 
 <li>Use bin/yarn-giraffa to run the YARN client:
 
-1. Run TeraGen:<br> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar teragen 10000000 /teragen`<br>
-2. Run TeraSort:<br> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar terasort /teragen /terasort`<br>
-3. Run TeraValidate:<br> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar teravalidate /terasort /teravalidate`<br>
+1. Run TeraGen:<br/> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar teragen 10000000 /teragen`<br/>
+2. Run TeraSort:<br/> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar terasort /teragen /terasort`<br/>
+3. Run TeraValidate:<br/> `bin/yarn-giraffa jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.5.1.jar teravalidate /terasort /teravalidate`<br/>
 
-</blockquote></li><li>Additional Notes:<br>
-<ul><li>In conf/mapred-site.xml, mapreduce.terasort.simplepartitioner is set to true. This is a configuration specific to the examples jar that ensures the distributed cache is not used. You should make sure that your jobs do not use the distributed cache as it requires currently unsupported features from Giraffa.<br>
+</blockquote></li><li>Additional Notes:<br/>
+<ul><li>In conf/mapred-site.xml, mapreduce.terasort.simplepartitioner is set to true. This is a configuration specific to the examples jar that ensures the distributed cache is not used. You should make sure that your jobs do not use the distributed cache as it requires currently unsupported features from Giraffa.<br/>
 </li><li>In conf/yarn-site.xml, yarn.application.classpath is set to the default value, with the addition of $GIRAFFA_CLASSPATH. This ensures that Yarn jobs run with a class path that includes Giraffa. Do not remove $GIRAFFA_CLASSPATH from here.</li></ul></li></ol>
 
 <h1>HDFS Setup</h1>
-<ol><li>Navigate to your HDFS installation directory. Below, replace NAMENODE_HOST with the hostname of the NameNode and replace DATANODEX_HOST with the hostname of DataNode X.<br>
-</li><li>On all nodes, modify etc/hadoop/core-site.xml:<br>
-<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
-&lt;configuration&gt;<br>
-  &lt;property&gt;<br>
-    &lt;name&gt;fs.defaultFS&lt;/name&gt;<br>
-    &lt;value&gt;hdfs://NAMENODE_HOST:9000&lt;/value&gt;<br>
-  &lt;/property&gt;<br>
-&lt;/configuration&gt;<br>
+<ol><li>Navigate to your HDFS installation directory. Below, replace NAMENODE_HOST with the hostname of the NameNode and replace DATANODEX_HOST with the hostname of DataNode X.<br/>
+</li><li>On all nodes, modify etc/hadoop/core-site.xml:<br/>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br/>
+&lt;configuration&gt;<br/>
+  &lt;property&gt;<br/>
+    &lt;name&gt;fs.defaultFS&lt;/name&gt;<br/>
+    &lt;value&gt;hdfs://NAMENODE_HOST:9000&lt;/value&gt;<br/>
+  &lt;/property&gt;<br/>
+&lt;/configuration&gt;<br/>
 </code></pre>
-</li><li>On NameNode, modify etc/hadoop/slaves:<br>
-<pre><code>DATANODE1_HOST<br>
-DATANODE2_HOST<br>
-DATANODE3_HOST<br>
-...<br>
+</li><li>On NameNode, modify etc/hadoop/slaves:<br/>
+<pre><code>DATANODE1_HOST<br/>
+DATANODE2_HOST<br/>
+DATANODE3_HOST<br/>
+...<br/>
 </code></pre>
-</li><li>On NameNode, format NameNode:<br>
+</li><li>On NameNode, format NameNode:<br/>
 <blockquote><code>bin/hdfs namenode -format</code>
-</blockquote></li><li>On NameNode, start HDFS services:<br>
+</blockquote></li><li>On NameNode, start HDFS services:<br/>
 <blockquote><code>sbin/start-dfs.sh</code></blockquote></li></ol>
 
 <h1>HBase Setup</h1>
-<ol><li>Navigate to your HBase installation directory. Below, replace NAMENODE_HOST with the hostname of the NameNode, MASTER_HOST with the hostname of HBase Master, and REGIONSERVERX_HOST with the hostname of RegionServer X.<br>
-</li><li>On all nodes, modify conf/hbase-site.xml:<br>
-<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
-&lt;configuration&gt;<br>
-  &lt;property&gt;<br>
-    &lt;name&gt;hbase.rootdir&lt;/name&gt;<br>
-    &lt;value&gt;hdfs://NAMENODE_HOST:9000/hbase&lt;/value&gt;<br>
-  &lt;/property&gt;<br>
-  &lt;property&gt;<br>
-    &lt;name&gt;hbase.cluster.distributed&lt;/name&gt;<br>
-    &lt;value&gt;true&lt;/value&gt; (set to 'false' to run in pseudo-distributed mode, i.e. with only one host)<br>
-  &lt;/property&gt;<br>
-  &lt;property&gt;<br>
-    &lt;name&gt;hbase.zookeeper.quorum&lt;/name&gt;<br>
-    &lt;value&gt;NAMENODE_HOST&lt;/value&gt;<br>
-  &lt;/property&gt;<br>
-&lt;/configuration&gt;<br>
+<ol><li>Navigate to your HBase installation directory. Below, replace NAMENODE_HOST with the hostname of the NameNode, MASTER_HOST with the hostname of HBase Master, and REGIONSERVERX_HOST with the hostname of RegionServer X.<br/>
+</li><li>On all nodes, modify conf/hbase-site.xml:<br/>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br/>
+&lt;configuration&gt;<br/>
+  &lt;property&gt;<br/>
+    &lt;name&gt;hbase.rootdir&lt;/name&gt;<br/>
+    &lt;value&gt;hdfs://NAMENODE_HOST:9000/hbase&lt;/value&gt;<br/>
+  &lt;/property&gt;<br/>
+  &lt;property&gt;<br/>
+    &lt;name&gt;hbase.cluster.distributed&lt;/name&gt;<br/>
+    &lt;value&gt;true&lt;/value&gt; (set to 'false' to run in pseudo-distributed mode, i.e. with only one host)<br/>
+  &lt;/property&gt;<br/>
+  &lt;property&gt;<br/>
+    &lt;name&gt;hbase.zookeeper.quorum&lt;/name&gt;<br/>
+    &lt;value&gt;NAMENODE_HOST&lt;/value&gt;<br/>
+  &lt;/property&gt;<br/>
+&lt;/configuration&gt;<br/>
 </code></pre>
-</li><li>On all nodes, create conf/core-site.xml:<br>
-<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
-&lt;configuration&gt;<br>
-&lt;/configuration&gt;<br>
+</li><li>On all nodes, create conf/core-site.xml:<br/>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br/>
+&lt;configuration&gt;<br/>
+&lt;/configuration&gt;<br/>
 </code></pre>
-</li><li>On all nodes, create conf/hdfs-site.xml:<br>
-<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br>
-&lt;configuration&gt;<br>
-&lt;/configuration&gt;<br>
+</li><li>On all nodes, create conf/hdfs-site.xml:<br/>
+<pre><code>&lt;?xml version="1.0"?&gt;&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;<br/>
+&lt;configuration&gt;<br/>
+&lt;/configuration&gt;<br/>
 </code></pre>
-</li><li>On Master, modify conf/regionservers:<br>
-<pre><code>REGIONSERVER1_HOST<br>
-REGIONSERVER2_HOST<br>
-REGIONSERVER3_HOST<br>
-...<br>
+</li><li>On Master, modify conf/regionservers:<br/>
+<pre><code>REGIONSERVER1_HOST<br/>
+REGIONSERVER2_HOST<br/>
+REGIONSERVER3_HOST<br/>
+...<br/>
 </code></pre>
-</li><li>On Master, start HBase services:<br>
+</li><li>On Master, start HBase services:<br/>
 <blockquote><code>bin/start-hbase.sh</code></blockquote></li></ol>
 
 <h1>Misc. Notes</h1>
