@@ -59,6 +59,7 @@ Giraffa is built using Gradle as a build tool. Main build.gradle file is located
 <ul><li>Build Giraffa without tests<br><br> <code>./gradlew clean build -x test</code><br><br>
 </li><li>Build Giraffa with code coverage<br><br> <code>./gradlew clean build jacocoTestReport</code><br><br>
 </li><li>Build Giraffa for standalone demo<br><br> <code>./gradlew clean assemble tar</code><br><br>
+</li><li>Run Giraffa WebUI demo (port 40010)<br><br> <code>./gradlew -PmainClass=org.apache.giraffa.web.GiraffaWebDemoRunner execute</code><br><br>
 </li></ul>
 
 <h1>Giraffa Setup</h1>
