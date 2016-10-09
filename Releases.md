@@ -1,5 +1,7 @@
-You can view all release builds from our Jenkins job:<br>
+You can view all release builds from our Jenkins job:<br/>
 https://giraffa.ci.cloudbees.com/job/Giraffa-RELEASE/
+
+Releases are available for download from [The release page](https://github.com/GiraffaFS/giraffa/releases)
 
 # Latest Stable
 
