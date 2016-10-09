@@ -61,13 +61,13 @@ Giraffa is built using Gradle as a build tool. Main build.gradle file is located
 <br/> <b>Output</b>: The installation will generate the folder `giraffa/giraffa-standalone/build/distributions`. Inside there will be a tar.gz distribution of Giraffa as a standalone demo. Untar this file anywhere in your system and follow the 
 [Giraffa Setup](/wiki/How-to-Setup,-Build,-and-Use-Giraffa#giraffa-setup)
 instructions below to configure and run the client.<br/>
-* Build Giraffa without tests<br/>
+  * Build Giraffa without tests<br/>
 <code>./gradlew clean build -x test</code><br/>
-* Build Giraffa with code coverage<br/>
+  * Build Giraffa with code coverage<br/>
 <code>./gradlew clean build jacocoTestReport</code><br/>
-* Build Giraffa for standalone demo<br/>
+  * Build Giraffa for standalone demo<br/>
 <code>./gradlew clean assemble tar</code><br/>
-* Run Giraffa WebUI demo (port 40010)<br/>
+  * Run Giraffa WebUI demo (port 40010)<br/>
 <code>./gradlew -PmainClass=org.apache.giraffa.web.GiraffaWebDemoRunner execute</code><br/>
 
 # Giraffa Setup
