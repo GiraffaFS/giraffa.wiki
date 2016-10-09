@@ -17,4 +17,4 @@ Giraffa 0.0.1 (released July 10, 2013). Branch "release\_0.0.1" in Git.
 
 # Branches Under Development
 
-Giraffa 0.3.0-SNAPSHOT is the current trunk version.
+Giraffa 0.4.0-SNAPSHOT is the current trunk version.
