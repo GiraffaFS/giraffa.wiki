@@ -62,37 +62,50 @@ Giraffa is built using Gradle as a build tool. Main build.gradle file is located
 </li><li>Run Giraffa WebUI demo (port 40010)<br/><br/> <code>./gradlew -PmainClass=org.apache.giraffa.web.GiraffaWebDemoRunner execute</code><br/><br/>
 </li></ul>
 
-<h1>Giraffa Setup (version 0.3.0)</h1>
+<h1>Giraffa Setup (version 0.3)</h1>
 
 Requirements (see: [Requirements](../wiki/Introduction-and-requirements-for-Giraffa#requirements))<br/>
-<ul><li>Java 7 or Java 8
-</li><li>Hadoop 2.5.1
-[Download here](http://archive.apache.org/dist/hadoop/common/hadoop-2.5.1/hadoop-2.5.1.tar.gz) 
-</li><li>HBase 1.0.1
-[Download](http://archive.apache.org/dist/hbase/hbase-1.0.1/hbase-1.0.1-bin.tar.gz) 
-</li></ul>
+* Java 7 or Java 8
+* Hadoop 2.5.1
+([Download here](http://archive.apache.org/dist/hadoop/common/hadoop-2.5.1/hadoop-2.5.1.tar.gz))
+* HBase 1.0.1
+([Download here](http://archive.apache.org/dist/hbase/hbase-1.0.1/hbase-1.0.1-bin.tar.gz))
+* Giraffa 0.3.0
+([Download here](https://github.com/GiraffaFS/giraffa/releases/download/release_0.3.0/giraffa-standalone-0.3.tgz))
 
 Giraffa runs on top of HBase and HDFS. Thus, you should first set up your cluster to run HBase with HDFS as you normally would. See below for instructions on doing this:<br/>
 
-1. Configure Hadoop:<br/>
-    * Set `fs.defaultFS` to hdfs://localhost:9000 [etc/hadoop/core-site.xml]
-    * Set `hadoop.tmp.dir` to a permanent location [etc/hadoop/core-site.xml]
-2. Configure HBase:
-    * Set `hbase.rootdir` to hdfs://localhost:9000/hbase [conf/hbase-site.xml]
-    * Set `hbase.tmp.dir` to a permanent location [conf/hbase-site.xml]
-    * Set `hbase.cluster.distributed` to false [conf/hbase-site.xml]
-    * Set `hbase.coprocessor.master.classes` to `org.apache.giraffa.web.GiraffaWebObserver` [conf/hbase-site.xml]
-    * Create core-site.xml and hdfs-site.xml with no properties set in conf/ (include the “configuration” start and end tags as in hbase-site.xml).
-    * Uncomment the `JAVA_HOME` line in conf/hbase-env.sh and set the variable to your Java installation; typically `/usr/java/latest`. This must be done even if you already have a global environment for JAVA_HOME configured.
-    * Copy $GIRAFFA_HOME/conf/giraffa-default.xml to conf/ (giraffa-default.xml is only used by the WebUI which is hosted by HBase) [conf/giraffa-default.xml]
-    * Copy $GIRAFFA_HOME/conf/giraffa-site.xml to conf/ (giraffa-site.xml is only used by the WebUI which is hosted by HBase) [conf/giraffa-site.xml
-3. Configure Giraffa: Point HADOOP_HOME and HBASE_HOME to correct locations in conf/giraffa-env.sh.
-4. Format HDFS NameNode: `bin/giraffa namenode -format`
-5. Start Giraffa in pseudo-distributed mode: `bin/start-giraffa.sh`. You should have the following processes running: NameNode, DataNode, HQuorumPeer, HMaster, HRegionServer.
-6. Format Giraffa: `bin/giraffa format`.
-7. Run Giraffa client: `bin/giraffa fs -[op]`
-
-</blockquote></li></ol><blockquote>This command is run identical to the hadoop fs -<a href='op.md'>op</a> command used to access HDFS data.</blockquote>
+1. Unpack Hadoop, HBase, and Giraffa into `hadoop/`, `hbase/`, and `giraffa/` directories, respectively.
+   <br/>These location will be referred to as `HADOOP_HOME`, `HBASE_HOME`, and `GIRAFFA_HOME`.
+    * Set variable<br/>
+     `export JAVA_HOME = /usr/java/default/`
+2. Configure Hadoop:
+    * In `$HADOOP_HOME/etc/hadoop/core-site.xml` set<br/>
+      `fs.defaultFS = hdfs://localhost:8020`
+    * In `$HADOOP_HOME/etc/hadoop/hdfs-site.xml` set<br/>
+      `dfs.namenode.name.dir = file:///.../data/hdfs/name`<br/>
+      `dfs.datanode.data.dir = file:///.../data/hdfs/data`
+3. Configure HBase:
+    * In `hbase/conf/hbase-site.xml` set <br/>
+      `hbase.rootdir = hdfs://localhost:8020/hbase`<br/>
+      `hbase.tmp.dir = data/hbase`<br/>
+      `hbase.cluster.distributed = false`<br/>
+      `hbase.coprocessor.master.classes = org.apache.giraffa.web.GiraffaWebObserver`<br/>
+      `hbase.zookeeper.quorum = localhost`
+    * Copy `$GIRAFFA_HOME/conf/giraffa-default.xml` into `$HBASE_HOME/conf/`
+    * Copy `$GIRAFFA_HOME/conf/core-site.xml` under a new name `$HBASE_HOME/conf/giraffa-site.xml`
+      <br/>`giraffa-site.xml` is used by Giraffa WebUI, which is hosted by HBase
+4. Configure Giraffa:
+    * In `$GIRAFFA_HOME/conf/conf/giraffa-env.sh` set variables<br/>
+     `export HADOOP_HOME=".../hadoop/"`<br/>
+     `export HBASE_HOME=".../hbase/"`<br/>
+     `export GIRAFFA_ROOT_LOGGER=INFO,RFA`
+5. Format HDFS NameNode: `bin/giraffa namenode -format`
+6. Start Giraffa in pseudo-distributed mode: `bin/start-giraffa.sh`. You should see the following processes running: NameNode, DataNode, HMaster.
+7. Format Giraffa: `bin/giraffa format`.
+8. Run Giraffa CLI commands: `bin/giraffa fs -ls /`<br/>
+Giraffa CLI commands run identical to the Hadoop CLI commands`hadoop fs -[op]`, and are used to access data in Giraffa file system.
+9. Check Giraffa WebUI at `http://localhost:40010`
 
 <h1>YARN Setup</h1>
 YARN is configured and run the usual way with the exception that configuration files are placed in the Giraffa configuration directory and wrappers are used to launch the daemons and client: <code>yarn-giraffa-daemon.sh</code> launches <code>yarn-daemon.sh</code> and <code>yarn-giraffa</code> launches <code>yarn</code>.<br/>
