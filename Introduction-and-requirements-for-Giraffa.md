@@ -12,7 +12,8 @@ Giraffa keeps directories, files, and blocks in a single HBase table distributed
 # Requirements
 
 In order to use and develop Giraffa, you will need to install Java 7 (Java 8 has not been tested).
-  * Java can be downloaded from: http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+  * Java can be downloaded from:<br/>
+    http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
 
 Giraffa is using Gradle 2.5 as a build system:
 
@@ -31,20 +32,9 @@ It is recommended you run Giraffa on a Linux distribution. Windows with Cygwin, 
 
 # Optional Extras
 
-It is highly recommended that you use Eclipse to work on Giraffa because it comes with Gradle and Git, which you will need in order to build Giraffa and to contribute source code.
-  * Eclipse can be downloaded from: http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/junor
+It is highly recommended that you use Eclipse or InteliJ to work on Giraffa because it comes with Gradle and Git, which you will need in order to build Giraffa and to contribute source code.
+  * Eclipse can be downloaded from: http://www.eclipse.org/downloads/packages/
   * Importing Gradle Project in Eclipse: http://makble.com/how-to-import-gradle-project-into-eclipse
 
-If you choose not to use Eclipse, you may need to download Git separately. You will need to follow their own installation directions, however.
+If you choose not to use Eclipse, you may need to download Git separately. Follow git directions for installation.
   * Git can be downloaded from: http://git-scm.com/downloads
-
-For some people, it may be better to run Giraffa on a virtual machine with a Linux distribution. (Note: you may need to create an account with VMware in order to download from them).
-  * VMware can be downloaded from:  https://my.vmware.com/web/vmware/downloads
-  * Ubuntu can be downloaded from: http://www.ubuntu.com/download/desktop
-
-You will need to install either the VMware Player, Fusion, or Workstation to start. It is recommended to just download the VMware Player. It is also recommended to use Ubuntu for the operating system of the virtual machine, but you may choose to use another distribution. Any version should work.
-
-If you want a quick-start with a VM that already has Ubuntu 11.04 and Giraffa with HBase 0.94.1 and Hadoop 0.22.0, you can also our ready-to-go Ubuntu VM.
-  * Quick-start VM can be downloaded from: https://dl.dropbox.com/u/42476456/GiraffaVM.rar
-
-Just extract it to your "My Virtual Machines" folder and use the VMware Player to start it. It may be out-dated by the time you begin using it. Make sure to do a `git pull` or possibly re-clone in order to get the latest source code.
