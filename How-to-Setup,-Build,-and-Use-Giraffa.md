@@ -72,7 +72,8 @@ instructions below to configure and run the client.<br/>
 
 # Giraffa Setup
 
-Requirements (see: [Requirements](../wiki/Introduction-and-requirements-for-Giraffa#requirements))<br/>
+This section describes single-node Giraffa cluster setup.<br/>
+Requirements. See also [Requirements](../wiki/Introduction-and-requirements-for-Giraffa#requirements) section.
 * Java 7 or Java 8
 * Hadoop 2.5.1
 ([Download here](http://archive.apache.org/dist/hadoop/common/hadoop-2.5.1/hadoop-2.5.1.tar.gz))
