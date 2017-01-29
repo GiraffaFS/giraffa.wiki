@@ -63,9 +63,9 @@ Giraffa is built using Gradle as a build tool. Main build.gradle file is located
 instructions below to configure and run the client.<br/>
   * Build Giraffa without tests<br/>
 <code>./gradlew clean build -x test</code><br/>
-  * Build Giraffa jars
+  * Build Giraffa jars<br/>
 <code>./gradlew clean assemble -x test</code><br/>
-  * Generate Eclipse projects
+  * Generate Eclipse projects<br/>
 <code>./gradlew eclipse -x test</code><br/>
   * Build Giraffa with code coverage<br/>
 <code>./gradlew clean build jacocoTestReport</code><br/>
